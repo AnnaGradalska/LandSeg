@@ -32,6 +32,8 @@ class TrainConfig:
     balance_classes: bool = True
     resize_longest_side: Optional[int] = 1024
     random_state: int = 42
+    # If set, after collecting all rows randomly keep at most this many (RAM safety).
+    max_total_samples: Optional[int] = None
 
 
 @dataclass
@@ -171,6 +173,13 @@ class RandomForestSegmenter:
 
         X = np.concatenate(feature_chunks, axis=0)
         y = np.concatenate(label_chunks, axis=0)
+
+        cap = self.train_config.max_total_samples
+        if cap is not None and X.shape[0] > cap:
+            idx = rng.choice(X.shape[0], size=cap, replace=False)
+            X = X[idx]
+            y = y[idx]
+            print(f"Subsampling training rows to {cap} (was above cap).")
 
         clf = RandomForestClassifier(
             n_estimators=self.forest_config.n_estimators,

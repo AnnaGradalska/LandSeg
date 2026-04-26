@@ -76,6 +76,7 @@ def cmd_train(args: argparse.Namespace) -> int:
         balance_classes=not args.no_balance,
         resize_longest_side=args.resize,
         random_state=args.random_state,
+        max_total_samples=args.max_total_samples,
     )
     forest_config = ForestConfig(
         n_estimators=args.n_estimators,
@@ -191,6 +192,12 @@ def build_parser() -> argparse.ArgumentParser:
     train.add_argument("--n-jobs", type=int, default=-1)
     train.add_argument("--no-class-weight", action="store_true")
     train.add_argument("--random-state", type=int, default=42)
+    train.add_argument(
+        "--max-total-samples",
+        type=int,
+        default=None,
+        help="Cap total training rows after sampling (use on low-RAM machines, e.g. 5000000).",
+    )
     _add_feature_flags(train)
     train.set_defaults(func=cmd_train)
 

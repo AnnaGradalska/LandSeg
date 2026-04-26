@@ -1,0 +1,35 @@
+{
+  "per_class": {
+    "0": {
+      "name": "Other",
+      "iou": 0.1493879080807145,
+      "dice": 0.25994341341239147,
+      "support": 66664216
+    },
+    "1": {
+      "name": "Urban",
+      "iou": 0.24496544387773142,
+      "dice": 0.39352970812544025,
+      "support": 98594295
+    },
+    "2": {
+      "name": "Water",
+      "iou": 0.12118447004648022,
+      "dice": 0.2161722237223931,
+      "support": 32319764
+    },
+    "3": {
+      "name": "Vegetation",
+      "iou": 0.641776852564556,
+      "dice": 0.7818076513407546,
+      "support": 767247069
+    }
+  },
+  "mean_iou": 0.2893286686423705,
+  "mean_dice": 0.41286324915024486,
+  "pixel_accuracy": 0.6437915109327808,
+  "num_images": 161,
+  "mean_inference_seconds": 44.57101436397505,
+  "model": "c:\\Users\\lilyg\\Documents\\Projects\\LandSeg\\rf_smoke.joblib",
+  "version": "0.1.0"
+}
